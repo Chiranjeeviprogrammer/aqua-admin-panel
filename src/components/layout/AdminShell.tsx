@@ -133,16 +133,21 @@ export function AdminShell({
         )}
       >
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between px-4 border-b border-border">
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 min-w-0"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0288D1] to-[#00897B] text-white shadow-sm">
-              <Droplets className="h-5 w-5" />
-            </div>
-            {!sidebarCollapsed && (
+        <div
+          className={cn(
+            "flex h-16 items-center border-b border-border",
+            sidebarCollapsed ? "justify-center px-2" : "justify-between px-4"
+          )}
+        >
+          {!sidebarCollapsed && (
+            <Link
+              href="/"
+              className="flex items-center gap-2.5 min-w-0"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0288D1] to-[#00897B] text-white shadow-sm">
+                <Droplets className="h-5 w-5" />
+              </div>
               <div className="truncate">
                 <p className="text-sm font-bold tracking-tight text-foreground">
                   AquaPure
@@ -151,8 +156,8 @@ export function AdminShell({
                   Admin Panel
                 </p>
               </div>
-            )}
-          </Link>
+            </Link>
+          )}
 
           <Button
             variant="ghost"

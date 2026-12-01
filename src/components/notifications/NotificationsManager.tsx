@@ -107,14 +107,22 @@ export function NotificationsManager() {
         }),
       });
 
-      const data = (await res.json()) as {
-        success?: boolean;
-        sentCount?: number;
-        error?: string;
-      };
+      const rawText = await res.text();
+      let data: { success?: boolean; sentCount?: number; error?: string } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as typeof data;
+        } catch {
+          throw new Error(
+            `Server returned non-JSON response (HTTP ${res.status})`
+          );
+        }
+      }
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to send notification");
+        throw new Error(
+          data.error || `Request failed with HTTP ${res.status}`
+        );
       }
 
       toast.success(
